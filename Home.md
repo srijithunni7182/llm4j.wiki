@@ -52,10 +52,10 @@ agent.run("What is the status of flight AA100?");
 
 | Guide | Description |
 |-------|-------------|
-| **[🚀 Getting Started](Getting-Started)** | Installation, configuration, and your first "Hello World". |
-| **[🤖 ReAct Agent](ReAct-Agent)** | Build agents that can reason, plan, and use tools. |
-| **[🌐 OpenAPI Tool](OpenAPI-Tool)** | **NEW!** Auto-discover and use REST APIs dynamically. |
-| **[🛠️ Custom Tools](Creating-Custom-Tools)** | Extend your agent's capabilities with custom logic. |
+| **[🚀 Getting Started](Getting-Started.md)** | Installation, configuration, and your first "Hello World". |
+| **[🤖 ReAct Agent](ReAct-Agent.md)** | Build agents that can reason, plan, and use tools. |
+| **[🌐 OpenAPI Tool](OpenAPI-Tool.md)** | **NEW!** Auto-discover and use REST APIs dynamically. |
+| **[🛠️ Custom Tools](Creating-Custom-Tools.md)** | Extend your agent's capabilities with custom logic. |
 
 ---
 
