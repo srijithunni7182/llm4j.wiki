@@ -1,128 +1,100 @@
-# 🚀 Gemini ReAct Java
+# llm4j Wiki
 
-**The Production-Ready Java Client for Google Gemini**
+**AI agents, written the Java way.** Typed, testable, observable: from a single tool call to autonomous
+workflows that run for days. llm4j is a complete AI stack in idiomatic Java, with no vendor SDKs.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Java 17+](https://img.shields.io/badge/Java-17%2B-orange)](https://www.oracle.com/java/technologies/downloads/#java17)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)]()
+Gemini, Claude, Sarvam and Ollama sit behind [one contract](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Providers-and-the-Uniform-Contract.md).
+Start with the [project README](https://github.com/srijithunni7182/llm4j/blob/main/README.md) for the overview, then use this page to find your way around.
 
----
-
-## 🌟 Why Gemini ReAct Java?
-
-`gemini-react-java` is not just another API wrapper. It's a **comprehensive framework** designed to help you build intelligent, reasoning AI agents in Java.
-
-> **"Honest, Verified Support"** — Every feature is backed by comprehensive integration tests against real Gemini endpoints.
+**New here?** [Build a multi-agent workflow step by step](https://github.com/srijithunni7182/llm4j/blob/main/docs/guide/README.md), from choosing agents to a
+budgeted live run. Or go straight to the [Quick Start](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Getting-Started.md).
 
 ---
 
-## 🔥 Feature Spotlight: The OpenAPI Tool
+## 🧱 The stack
 
-**Turn any REST API into an AI Tool instantly.**
+Each module answers the question the previous one raises.
 
-The **[OpenAPI Tool](OpenAPI-Tool)** is a game-changer for building connected agents. Instead of writing manual tool code for every API endpoint, simply point the agent to an OpenAPI (Swagger) spec, and it will:
-
-1.  **🔍 Auto-Discover**: Find all available endpoints (GET, POST, etc.).
-2.  **🧠 Auto-Understand**: Parse parameter requirements and descriptions.
-3.  **⚡ Auto-Execute**: Handle authentication and HTTP requests automatically.
-
-```java
-// 1. Define the Tool
-OpenAPITool aviationTool = OpenAPITool.builder()
-    .name("AviationStack")
-    .specLocation("https://api.aviationstack.com/openapi.json")
-    .apiKeyAuth("access_key", "YOUR_KEY")
-    .build();
-
-// 2. Add to Agent
-ReActAgent agent = ReActAgent.builder()
-    .llmClient(client)
-    .addTool(aviationTool)
-    .build();
-
-// 3. Magic!
-agent.run("What is the status of flight AA100?");
-```
-
-👉 **[Learn more about the OpenAPI Tool](OpenAPI-Tool)**
+| Module | Question it answers | Start here |
+|--------|---------------------|------------|
+| **ai-agent4j** | How do I build an agent? | [Quick Start](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Getting-Started.md) · [Module home](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Home.md) |
+| **Loom** | How do many agents work together, reliably, for days? | [Overview](https://github.com/srijithunni7182/llm4j/blob/main/loom/ai-agent4j-loom/README.md) · [Language guide](https://github.com/srijithunni7182/llm4j/blob/main/loom/ai-agent4j-loom/LOOM_GUIDE.md) |
+| **Engram** | How does an agent remember without drowning in context? | [Engram](https://github.com/srijithunni7182/llm4j/blob/main/engram/engram-core/README.md) · [Loom + Engram workflows](https://github.com/srijithunni7182/llm4j/blob/main/docs/AGENTIC_WORKFLOWS_GUIDE.md) |
+| **Addons** | How do I keep my data private and my costs at zero? | [Addons](https://github.com/srijithunni7182/llm4j/tree/main/ai-agent4j-addons) (ONNX and DJL embeddings, pgvector, Pinecone) |
+| **Tools** | How do I let an agent act on the world safely? | [Ready-made tools](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j-tools/docs/README.md) (`webhook`, `email`, `http`, `file`, `shell`, `sql`) |
+| **eval4j** | How do I know it works, and keeps working? | [eval4j guide](https://github.com/srijithunni7182/llm4j/blob/main/eval4j/README.md) · [Dashboard guide](https://github.com/srijithunni7182/llm4j/blob/main/eval4j-report/docs/USER-GUIDE.md) |
 
 ---
 
-## 📚 Quick Links
+## 📚 Explore the docs
 
-| Guide | Description |
-|-------|-------------|
-| **[🚀 Getting Started](Getting-Started.md)** | Installation, configuration, and your first "Hello World". |
-| **[🤖 ReAct Agent](ReAct-Agent.md)** | Build agents that can reason, plan, and use tools. |
-| **[🌐 OpenAPI Tool](OpenAPI-Tool.md)** | **NEW!** Auto-discover and use REST APIs dynamically. |
-| **[🛠️ Custom Tools](Creating-Custom-Tools.md)** | Extend your agent's capabilities with custom logic. |
+### Build agents
 
----
+- [Quick Start](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Getting-Started.md)
+- [ReAct Agent Guide](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/ReAct-Agent-Guide.md)
+- [Providers and the Uniform Contract](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Providers-and-the-Uniform-Contract.md) · [Sarvam](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/docs/SARVAM.md) · [Ollama](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/docs/OLLAMA.md)
+- [Creating Custom Tools](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Creating-Custom-Tools.md) · [Ready-made tools](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j-tools/docs/README.md)
+- [Agent Skills](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Agent-Skills-Guide.md) · [Personas](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Agent-Personas.md) · [Prompt Registry](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Prompt-Registry-Guide.md)
+- [Memory](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Memory-and-Persistence.md) · [Semantic Memory](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/SEMANTIC_MEMORY.md)
+- [RAG](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/RAG-Support.md) · [Knowledge Graphs](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Knowledge-Graphs.md)
+- [MCP](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/MCP-Integration.md) (also [this overview](https://github.com/srijithunni7182/llm4j/blob/main/wiki/MCP-Integration.md)) · [OpenAPI Tool](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/OpenAPI-Tool.md)
 
-## ✨ Key Features
+### Orchestrate
 
-### 🤖 Google Gemini First
-- **Full Integration**: Native support for Gemini 1.5 Flash, Pro, and 2.x models.
-- **Auto-Discovery**: Automatically finds the latest available models.
-- **Type-Safe**: Strongly typed request/response models.
+- [Loom overview](https://github.com/srijithunni7182/llm4j/blob/main/loom/ai-agent4j-loom/README.md) · [Why Loom?](https://github.com/srijithunni7182/llm4j/blob/main/loom/ai-agent4j-loom/WHY_LOOM.md)
+- [Loom Language Guide](https://github.com/srijithunni7182/llm4j/blob/main/loom/ai-agent4j-loom/LOOM_GUIDE.md)
+- [Budgets, Pausing and Scheduling](https://github.com/srijithunni7182/llm4j/blob/main/loom/ai-agent4j-loom/BUDGETS_AND_SCHEDULING.md)
+- [Agentic Workflows with Loom and Engram](https://github.com/srijithunni7182/llm4j/blob/main/docs/AGENTIC_WORKFLOWS_GUIDE.md)
+- [Loom CTK (conformance)](https://github.com/srijithunni7182/llm4j/blob/main/loom/ctk/README.md) · [VS Code extension](https://github.com/srijithunni7182/llm4j/blob/main/loom/vscode-loom/README.md)
 
-### 🧠 Powerful ReAct Agents
-- **Reasoning Loop**: Implements the "Reasoning + Acting" paradigm.
-- **Pluggable Tools**: Easily add Calculator, Web Search, or custom tools.
-- **Loop Detection**: Smart detection of infinite loops or repetitive actions.
+### Ship with confidence
 
-### 🛡️ Production Ready
-- **Robust Error Handling**: Specific exceptions for Auth, Rate Limits, and more.
-- **Retry Policies**: Configurable exponential backoff strategies.
-- **Thread-Safe**: Designed for high-concurrency environments.
+- [eval4j guide](https://github.com/srijithunni7182/llm4j/blob/main/eval4j/README.md) · [Why eval4j?](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/WHY_EVAL4J.md)
+- [Budgets and Rate Limits](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/Budgets-and-Rate-Limits.md)
+- [xAI: Beyond Black Boxes](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/xAI_BEYOND_BLACK_BOXES.md)
+- [Testing Strategy](https://github.com/srijithunni7182/llm4j/blob/main/docs/TESTING_STRATEGY.md) · [API Compatibility Policy](https://github.com/srijithunni7182/llm4j/blob/main/docs/API_COMPATIBILITY.md)
+- [Version Matrix](https://github.com/srijithunni7182/llm4j/blob/main/docs/VERSION_MATRIX.md) · [Migration Guide 5.0](https://github.com/srijithunni7182/llm4j/blob/main/docs/MIGRATION_GUIDE_5_0.md)
 
----
+### Why llm4j
 
-## 🏗️ Architecture
-
-Designed for simplicity and extensibility:
-
-```mermaid
-graph TD
-    User[User Code] --> Client[LLMClient]
-    Client --> Provider[GoogleProvider]
-    Provider --> API[Gemini API]
-    
-    subgraph "Agent Framework"
-    Agent[ReActAgent] --> Client
-    Agent --> Tools[Tools]
-    Tools --> Calc[Calculator]
-    Tools --> Time[CurrentTime]
-    Tools --> OpenAPI[OpenAPI Tool]
-    end
-```
+- [Why AI Agent4J?](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/WHY_AI_AGENT4J.md): the comparison with LangChain4j and Spring AI
+- [Why Loom?](https://github.com/srijithunni7182/llm4j/blob/main/loom/ai-agent4j-loom/WHY_LOOM.md): long-running, autonomous workflows, and how it goes further than LangGraph
+- [Why eval4j?](https://github.com/srijithunni7182/llm4j/blob/main/ai-agent4j/wiki/WHY_EVAL4J.md): the comparison with deepeval
 
 ---
 
-## 📦 Installation
+## 🔒 Security
 
-### Maven
-```xml
-<dependency>
-    <groupId>io.github.llm4j</groupId>
-    <artifactId>gemini-react-java</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
-</dependency>
-```
-
-### Gradle
-```gradle
-implementation 'io.github.llm4j:gemini-react-java:0.1.0-SNAPSHOT'
-```
+The model is treated as untrusted; the authority lives in code. Read the [Security guide](https://github.com/srijithunni7182/llm4j/blob/main/SECURITY.md) for the
+threat model, the building blocks, how to secure a Loom workflow, and the OWASP LLM Top 10 mapping with the gaps
+named.
 
 ---
 
-## 🤝 Support & Community
+## ⚡ See it built
 
-- **Found a bug?** [Open an Issue](https://github.com/srijithunni7182/llm4j/issues)
-- **Have a question?** [Start a Discussion](https://github.com/srijithunni7182/llm4j/discussions)
-- **Want to contribute?** Check out our [Contributing Guidelines](Contributing)
+Every app below lives in this repo and runs.
+
+| App | What it is |
+|-----|------------|
+| **[GetViral](https://github.com/srijithunni7182/llm4j/blob/main/examples/getviral/README.md)** | The flagship. One idea in; a ready-to-post pack for X, Instagram Reels and YouTube out. Twelve agents, one Loom workflow, every module in the repo. |
+| **[Hexamind Hub](https://github.com/srijithunni7182/llm4j/blob/main/examples/hexamind-hub/README.md)** | A digital boardroom where six agents debate your problem live and reach consensus. |
+| **[Nirmaan Yantra](https://github.com/srijithunni7182/llm4j/blob/main/examples/nirmaan-yantra/README.md)** | An autonomous software factory: spec → tests → code → QA → release. |
+| **[Kingini](https://github.com/srijithunni7182/llm4j/blob/main/examples/kingini/README.md)** | A voice-first companion for children, in Malayalam, built on Sarvam. |
+| **[Gmail MCP App](https://github.com/srijithunni7182/llm4j/tree/main/examples/gmail-mcp-app)** | Agents that read, draft and send email through MCP, with human approval. |
+
+### Hexamind Hub internals
+
+- **[Shared Brain](https://github.com/srijithunni7182/llm4j/blob/main/wiki/Shared-Brain.md)**: how agents share knowledge using RAG and knowledge graphs.
+- **[Neural Metrics](https://github.com/srijithunni7182/llm4j/blob/main/wiki/Neural-Metrics.md)**: the real-time visualizations of the hive mind.
 
 ---
 
-*Built with ❤️ for the Java AI Community.*
+## 📐 Project standards
+
+- [Security guide](https://github.com/srijithunni7182/llm4j/blob/main/SECURITY.md)
+- [Testing Strategy](https://github.com/srijithunni7182/llm4j/blob/main/docs/TESTING_STRATEGY.md)
+- [API Compatibility Policy](https://github.com/srijithunni7182/llm4j/blob/main/docs/API_COMPATIBILITY.md)
+- [Contributing Guide](https://github.com/srijithunni7182/llm4j/blob/main/CONTRIBUTING.md)
+
+Licensed under the [Apache License 2.0](https://github.com/srijithunni7182/llm4j/blob/main/LICENSE).
